@@ -1,9 +1,19 @@
-![Auto Assign](https://github.com/H-Reailty-com/demo-repository/actions/workflows/auto-assign.yml/badge.svg)
+# Elite Customs
 
-![Proof HTML](https://github.com/H-Reailty-com/demo-repository/actions/workflows/proof-html.yml/badge.svg)
+[![Jekyll site CI](https://github.com/WalleNet/EliteCustoms/actions/workflows/jekyll-docker.yml/badge.svg)](https://github.com/WalleNet/EliteCustoms/actions/workflows/jekyll-docker.yml)
 
-# Welcome to your organization's demo respository
-This code repository (or "repo") is designed to demonstrate the best GitHub has to offer with the least amount of noise.
+This repository contains the Elite Customs website, built with HTML, CSS, JavaScript, and Jekyll.
 
-The repo includes an `index.html` file (so it can render a web page), two GitHub Actions workflows, and a CSS stylesheet dependency.
+## Building locally
 
+The site can be built with Docker:
+
+```sh
+docker run --rm \
+  --volume "$PWD:/srv/jekyll" \
+  --workdir /srv/jekyll \
+  jekyll/builder:latest \
+  /bin/bash -c "jekyll build --future --destination /srv/jekyll/_site"
+```
+
+The generated site is written to `_site/`.
